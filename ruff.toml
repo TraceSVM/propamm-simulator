@@ -1,0 +1,51 @@
+line-length = 100
+target-version = "py310"
+extend-exclude = [
+    "account_cache",
+    "pools",
+    "programs",
+    "test_fixtures",
+    "traces",
+    "trace_logs",
+    "binja_export",
+    "target",
+]
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "PIE", # flake8-pie
+    "RUF", # ruff-specific
+]
+ignore = [
+    "E501",   # line-too-long (formatter handles long lines that can't break)
+    "E741",   # ambiguous variable name (e.g. `l`, `I`) — pervasive in math code
+    "E731",   # lambda assigned to identifier — fine for short helpers
+    "B007",   # unused loop control var — intentional naming for clarity
+    "B008",   # mutable default args — used intentionally in some quoters
+    "B023",   # function uses loop variable — closures over loop vars are by design
+    "B904",   # raise without `from` inside except — noisy in tooling scripts
+    "F841",   # local assigned but unused — debug breadcrumbs in math code
+    "RUF001", # ambiguous unicode in strings — math identifiers are fine
+    "RUF002", # ambiguous unicode in docstrings — × etc. are intentional
+    "RUF005", # collection-literal-concatenation — sometimes clearer
+    "RUF012", # mutable class attrs — false positives on dataclasses
+    "RUF013", # implicit Optional — pre-existing public signatures
+    "RUF059", # unused unpacked var — useful when destructuring tuples
+    "PIE810", # multi `startswith` to tuple — minor stylistic
+]
+
+[lint.per-file-ignores]
+"scripts/tools/*.py" = ["E402"]  # tools mix sys.path inserts with imports
+"scripts/*/soak_test.py" = ["E402"]  # soak scripts insert sys.path before `from quoter import ...`
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+skip-magic-trailing-comma = false

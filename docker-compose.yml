@@ -1,0 +1,15 @@
+services:
+  simulator:
+    build: .
+    image: propamm-simulator
+    env_file:
+      - .env
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./account_cache:/app/account_cache
+      - ./traces:/app/traces
+      - ./trace_logs:/app/trace_logs
+      - ./scripts:/app/scripts
+      - ./test_fixtures:/app/test_fixtures

@@ -1,0 +1,40 @@
+[package]
+name = "humidifi-simulator"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "humidifi_simulator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "simulator"
+path = "src/bin/simulator.rs"
+
+[dependencies]
+litesvm = { git = "https://github.com/TraceSVM/litesvm.git", features = ["semantic-tracer"] }
+
+agave-feature-set = { git = "https://github.com/TraceSVM/agave.git" }
+
+solana-pubkey = "3.0"
+solana-client = "3.0"
+solana-commitment-config = "3.0"
+solana-account = "3.0"
+solana-hash = "3.0"
+solana-instruction = "3.0"
+solana-keypair = "3.0"
+solana-message = "3.0"
+solana-signer = "3.0"
+solana-sysvar = "3.0"
+solana-transaction = "3.0"
+
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+base64 = "0.22"
+bs58 = "0.5"
+
+anyhow = "1.0"
+
+clap = { version = "4.5", features = ["derive"] }
+
+walkdir = "2.5"

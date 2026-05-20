@@ -1,0 +1,13 @@
+.git/
+.env
+target/
+vendor/moufang_arb_program/target/
+account_cache/
+traces/
+trace_logs/
+newtrace/
+analysis_data/
+binja_export/
+**/__pycache__/
+*.log
+.DS_Store

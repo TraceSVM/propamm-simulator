@@ -1,0 +1,8 @@
+# Python dependencies for the reverse-engineering quoters, soak tests and
+# analysis tooling under scripts/. Standard library covers most scripts;
+# these are the third-party packages actually imported.
+numpy
+solders
+httpx
+matplotlib
+scikit-learn

@@ -1,0 +1,12 @@
+{
+  "id": "2kfQuYG2FVZL2RqqKEttcdadbPWP4c7b6AFQztNcBWyV",
+  "mintA": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+  "mintB": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "oracle": "5VTjvi4XhRCXUSitDGJXVp5iZpU2sypNAT5EvEvaXR6j",
+  "orderbook": "FmxXDSR9WvpJTCh738D1LEDuhMoA8geCtZgHb3isy7Dp",
+  "tokenProgramA": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+  "tokenProgramB": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "vaultA": "8PbjFCfVNHH5PwP7xJj4JnGom397ybK3mLzw9164nZ4K",
+  "vaultB": "CMghWj6TEDfGTN5CSzo9p27kPMb73fsDPM22LqTe2C9y",
+  "effectiveLevel": 1
+}

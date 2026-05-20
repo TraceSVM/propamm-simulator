@@ -1,0 +1,11 @@
+{
+  "id": "7TKsqWxU9QkPYVLdjjR1V67ky3FnYogjntUpNLexib4E",
+  "mintA": "JDt9rRGaieF6aN1cJkXFeUmsy7ZE4yY3CZb8tVMXVroS",
+  "mintB": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "oracle": "7GELMFc4yK1jBMZHsoPhHYYhKTPgmpK7doFPVx62Kiy1",
+  "orderbook": "FmxXDSR9WvpJTCh738D1LEDuhMoA8geCtZgHb3isy7Dp",
+  "tokenProgramA": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "tokenProgramB": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "vaultA": "2y9v1dGFaciiDTkLVtWK1WZbLF1gp2GVQTgTg1MRMxGL",
+  "vaultB": "7wWw8bV7NQzt4tvM1juCFi4EtnvyUbhLzPuQ4zDFdLhR"
+}
