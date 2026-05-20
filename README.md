@@ -6,10 +6,6 @@ toolkit for Solana liquidity protocols. It runs real on-chain programs inside
 tracer) to generate swap quotes without a live validator, and ships the Python
 quoters that reproduce each protocol's quoting maths exactly.
 
-> This repo is fully self-contained — every swap is routed through Jupiter v6
-> (`route_v2`), so no private arb-program dependency is required. The build
-> pulls only public crates.
-
 ## What it does
 
 The simulator loads cached/on-chain account state into LiteSVM, builds a
@@ -20,7 +16,7 @@ semantic execution trace. Those traces are then mined with
 formula, which is implemented as a Python quoter and validated with iterative
 **soak tests** against live state.
 
-Supported protocols: **Humidifi, BisonFi, SolFi V2, AlphaQ, Tessera V, GoonFi,
+Supported protocols: **Humidifi, BisonFi, SolFi V2, AlphaQ, Tessera V, GoonFiV2,
 ZeroFi**.
 
 ## Layout
@@ -44,7 +40,7 @@ propamm-simulator/
 ├── traces/              # Generated execution traces (generated, gitignored)
 ├── Dockerfile           # Reproducible build (Rust + Python in one image)
 ├── docker-compose.yml
-└── .env / .env.example  # Secrets (RPC URL) — .env is gitignored
+└── .env / .env.example  # Secrets (RPC URL)
 ```
 
 ## Setup — secrets
@@ -58,8 +54,7 @@ cp .env.example .env
 ```
 
 `RPC_URL` is consumed by every soak test and by the Rust `--rpc-url`
-flag. Without it, scripts fall back to the public mainnet RPC (heavily
-rate-limited — expect 403s).
+flag. Without it, scripts fall back to the public mainnet RPC.
 
 ## Quick start — Docker (recommended)
 
@@ -95,11 +90,10 @@ The build pulls the pinned nightly toolchain automatically via
 
 ```bash
 pip install -r requirements.txt
-cargo build --release --bins         # first build is slow (fetches agave/litesvm)
+cargo build --release --bins
 
-# convenience targets (see `make help`)
-make example                          # sample BisonFi simulation
-make soak-bisonfi                      # 10-iteration BisonFi soak test
+make example
+make soak-bisonfi
 ```
 
 ## Reverse-engineering workflow
@@ -115,9 +109,9 @@ make soak-bisonfi                      # 10-iteration BisonFi soak test
 ## Formatting & linting
 
 ```bash
-make fmt          # rustfmt + ruff format + ruff --fix
-make fmt-check    # non-mutating check (CI gate)
-make lint         # clippy -D warnings + ruff check
+make fmt
+make fmt-check
+make lint
 ```
 
 Configs live in `rustfmt.toml` (nightly rustfmt) and `ruff.toml`.
