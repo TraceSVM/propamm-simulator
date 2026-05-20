@@ -19,30 +19,6 @@ formula, which is implemented as a Python quoter and validated with iterative
 Supported protocols: **Humidifi, BisonFi, SolFi V2, AlphaQ, Tessera V, GoonFiV2,
 ZeroFi**.
 
-## Layout
-
-```
-propamm-simulator/
-├── src/                 # Rust simulator: lib + CLI bins (LiteSVM, tracing, protocols)
-│   ├── lib.rs           #   PoolSimulator, quote generation
-│   ├── svm.rs           #   LiteSVM setup, account fetching/caching
-│   ├── swap.rs          #   Swap execution (Jupiter v6 route_v2), CPI tracing
-│   ├── jupiter.rs       #   Jupiter v6 route_v2 instruction builder
-│   ├── protocol/        #   Per-protocol account/swap logic
-│   ├── trace/           #   Raw trace -> semantic trace transform
-│   └── bin/             #   simulator CLI
-├── programs/            # On-chain program .so binaries (loaded into LiteSVM)
-├── pools/               # Per-protocol pool configs (alphaq, bisonfi, goonfi_v2,
-│                        #   humidifi, solfiv2, tessera_v, zerofi)
-├── test_fixtures/       # Regression snapshots saved on soak-test failures
-├── scripts/             # Python quoters, soak tests, trace tooling (per protocol)
-├── account_cache/       # Cached on-chain accounts (generated, gitignored)
-├── traces/              # Generated execution traces (generated, gitignored)
-├── Dockerfile           # Reproducible build (Rust + Python in one image)
-├── docker-compose.yml
-└── .env / .env.example  # Secrets (RPC URL)
-```
-
 ## Setup — secrets
 
 Soak tests and account refetching need a Solana RPC endpoint. Configuration is
